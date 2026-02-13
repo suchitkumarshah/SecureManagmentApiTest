@@ -1,16 +1,46 @@
 # src/main/resources/application.yml
 spring:
+  # --- DataSource ---
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+   
   application:
     name: Secure-Management-Api
     profiles:
     active: dev
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update # Options: none, validate, update, create, create-drop
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+         # --- JPA Repository Bootstrap Mode ---
+    data:
+      jpa:
+        repositories:
+          bootstrap-mode: lazy
+        # --- AOP ---
+  aop:
+    proxy-target-class: true
+    # --- Project Info ---
+  info:
+    build:
+      location: classpath:META-INF/build-info.properties  
+
+# --- Metrics ---
+management:
+management:
+  health:
+    show-details: "always"
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,prometheus"
   logging:
     level:
         org:
@@ -27,12 +57,17 @@ app:
     allowed-origins: http://localhost:3000
 
 server:
-  port: 8080
+  port: 9090
   servlet:
     context-path: /api/v1
-
+    error:
+    whitelabel:
+      enabled: false
+# --- SpringDoc OpenAPI ---
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
   api-docs:
     path: /v3/api-docs
+    enabled: true
+

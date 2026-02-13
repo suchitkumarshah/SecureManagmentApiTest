@@ -9,6 +9,7 @@ package com.Suchitkumar.Java.Secure.Management.Api.Repository;
  * @author SUCHIT
  */
 
+import com.Suchitkumar.Java.Secure.Management.Api.DTO.UserResponse;
 import com.Suchitkumar.Java.Secure.Management.Api.Entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,6 +25,8 @@ import org.springframework.stereotype.Repository;
 public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificationExecutor<User> {
     
     Optional<User> findByUsername(String username);
+    
+   
     
     @Query("SELECT u FROM User u WHERE " +
            "(:username IS NULL OR LOWER(u.username) LIKE LOWER(CONCAT('%', :username, '%'))) AND " +

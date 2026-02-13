@@ -28,25 +28,34 @@ public class UserService {
     @Autowired
     private TokenService tokenService;
     
+    @Autowired
+    private UserResponse toReponse;
+    
     public Page<UserResponse> getUsers(String username, String email, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         return userRepository.findUsersWithFilters(username, email, pageable)
                 .map(this::convertToResponse);
     }
+    public UserResponse updateProfileImage(Long userId, byte[] imageBytes) {
+    if (imageBytes.length > 1048576) {
+        throw new RuntimeException("Image size exceeds 1MB limit");
+    }
     
+    User user = userRepository.findById(userId)
+            .orElseThrow(() -> new RuntimeException("User not found: " + userId));
+    
+    user.setProfileImage(imageBytes);
+    userRepository.save(user);
+    return toResponse(user);
+}
+
     public UserResponse getUserById(Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
         return convertToResponse(user);
     }
     
-    public UserResponse updateProfileImage(Long userId, byte[] image) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-        user.setProfileImage(image);
-        userRepository.save(user);
-        return convertToResponse(user);
-    }
+    
     
     private UserResponse convertToResponse(User user) {
         UserResponse response = new UserResponse();
@@ -55,5 +64,12 @@ public class UserService {
         response.setEmail(user.getEmail());
         return response;
     }
+
+    private UserResponse toResponse(User user) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    
+ 
+
 }
 

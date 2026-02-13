@@ -14,8 +14,7 @@
 	<version>1.0.0</version>
 	<name>SecureManagmentApiTest</name>
 	<description>Spring Boot API with User Management, RBAC, Custom Caching &amp; JWT Security</description>
-        
-	<url/>
+        <url/>
 	<licenses>
 		<license/>
 	</licenses>
@@ -31,7 +30,6 @@
 	 <properties>
         <java.version>17</java.version>
     </properties>
-    
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -127,6 +125,96 @@
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
+        <dependency>
+    <groupId>io.micrometer</groupId>
+    <artifactId>micrometer-registry-prometheus</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.crac</groupId>
+    <artifactId>crac</artifactId>
+</dependency>
+  <!-- Spring Boot Starter for JPA (Hibernate + EntityManager) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>   
+    <!-- Micrometer core for metrics -->
+    <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-core</artifactId>
+    </dependency>
+    <!-- Micrometer Prometheus registry (example monitoring backend) -->
+    <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-registry-prometheus</artifactId>
+    </dependency>
+    <!-- Optional: Tomcat JDBC pool (if you want to override HikariCP) -->
+    <!--
+    <dependency>
+        <groupId>org.apache.tomcat</groupId>
+        <artifactId>tomcat-jdbc</artifactId>
+    </dependency>
+    -->
+
+    <!-- Optional: Commons DBCP2 pool -->
+    <!--
+    <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-dbcp2</artifactId>
+    </dependency>
+    -->
+
+    <!-- Optional: Oracle UCP pool -->
+    <!--
+    <dependency>
+        <groupId>com.oracle.database.jdbc</groupId>
+        <artifactId>ucp</artifactId>
+    </dependency>
+    -->
+        <!-- Spring Boot Starter Web (REST, Jackson, DispatcherServlet) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- Spring Boot Starter Data JPA (Hibernate + EntityManager) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+
+    <!-- Database driver (example: PostgreSQL for production) -->
+    <dependency>
+        <groupId>org.postgresql</groupId>
+        <artifactId>postgresql</artifactId>
+        <scope>runtime</scope>
+    </dependency>
+
+    <!-- H2 Database for development/testing -->
+    <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+        <scope>runtime</scope>
+    </dependency>
+
+   <!-- Spring Boot Actuator (health checks, metrics, info endpoints) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+
+    <!-- Micrometer core + Prometheus registry -->
+    <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-core</artifactId>
+    </dependency>
+   
+    <!-- SpringDoc OpenAPI (Swagger UI for API docs) -->
+    <dependency>
+        <groupId>org.springdoc</groupId>
+        <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        <version>2.5.0</version>
+    </dependency>
     </dependencies>
     
     <build>
@@ -134,7 +222,11 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                <addBuildInfo>true</addBuildInfo>
+            </configuration>
             </plugin>
+            <!-- Spring Boot Maven Plugin -->
         </plugins>
     </build>
 </project>
